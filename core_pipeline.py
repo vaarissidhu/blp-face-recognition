@@ -6,7 +6,7 @@ from insightface.app import FaceAnalysis
 GALLERY_DIR = "gallery"
 GROUP_IMAGE = "group_photo.jpeg"
 
-# Temporary threshold — we will tune this later.
+# Decision threshold for open-set recognition.
 THRESHOLD = 0.50
 
 
