@@ -1,3 +1,4 @@
+from pathlib import Path
 import streamlit as st
 import cv2
 import numpy as np
@@ -79,7 +80,7 @@ def build_gallery(uploaded_files):
 
             continue
 
-        name = uploaded_file.name.rsplit(".", 1)[0]
+        name = Path(uploaded_file.name).stem
 
         gallery[name] = get_embedding(faces[0])
 
@@ -177,12 +178,13 @@ st.write(
 # Reference images
 # ---------------------------------------
 
-st.header("1. Reference Images")
+st.header("1. Reference Folder")
 
 reference_files = st.file_uploader(
-    "Upload one image per known person",
+    "Select the reference folder",
     type=["jpg", "jpeg", "png"],
-    accept_multiple_files=True
+    accept_multiple_files="directory",
+    help="Select the folder containing one image per known person."
 )
 
 
