@@ -75,7 +75,7 @@ repository as an Archify export/screenshot.
 
 ## Project structure
 
-``` text
+```text
 .
 ├── app.py
 ├── core_pipeline.py
@@ -86,11 +86,18 @@ repository as an Archify export/screenshot.
 │       ├── det_10g.onnx
 │       ├── genderage.onnx
 │       └── w600k_r50.onnx
-├── README.md
+├── architecture.html
+├── AI_CHAT_HISTORY.pdf
 ├── AI_COLLAB.md
+├── ARCHITECTURE.md
+├── README.md
 ├── RESEARCH.md
-└── ARCHITECTURE.md
-```
+├── requirements.txt
+├── similarity_test.py
+├── skills-lock.json
+├── test_insightface.py
+├── .gitattributes
+└── .gitignore
 
 ## Requirements
 

@@ -213,13 +213,9 @@ The assignment asks for the full AI chat history starting from the first
 prompt. The excerpts above are the selected evidence for the key
 decisions.
 
-**Before submission, add the complete exported AI conversation to the
-repository** (for example under an `ai_history/` directory or as an
-exported file) so this document does not substitute a partial history
-for the required full record.
+The complete AI conversation history is included in AI_CHAT_HISTORY.pdf in the repository.
 
-Do not edit the exported history to remove inconvenient turns; preserve
-it as the original conversation export.
+
 
 ## AI's role vs. my role
 
