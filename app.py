@@ -4,6 +4,10 @@ import cv2
 import numpy as np
 from insightface.app import FaceAnalysis
 
+PROJECT_ROOT = Path(__file__).resolve().parent
+MODEL_ROOT = PROJECT_ROOT
+MODEL_DIR = PROJECT_ROOT / "models" / "buffalo_l"
+
 
 # ---------------------------------------
 # Configuration
@@ -19,8 +23,31 @@ THRESHOLD = 0.50
 @st.cache_resource
 def load_model():
 
+    required_models = [
+        "1k3d68.onnx",
+        "2d106det.onnx",
+        "det_10g.onnx",
+        "genderage.onnx",
+        "w600k_r50.onnx",
+    ]
+
+    missing_models = [
+        name
+        for name in required_models
+        if not (MODEL_DIR / name).exists()
+    ]
+
+    if missing_models:
+        raise FileNotFoundError(
+            "Offline InsightFace model is incomplete.\n\n"
+            "Missing files:\n"
+            + "\n".join(missing_models)
+            + f"\n\nExpected location:\n{MODEL_DIR}"
+        )
+
     app = FaceAnalysis(
         name="buffalo_l",
+        root=str(PROJECT_ROOT),
         providers=["CPUExecutionProvider"]
     )
 
@@ -30,7 +57,6 @@ def load_model():
     )
 
     return app
-
 
 app = load_model()
 

@@ -22,3 +22,10 @@ env/
 # Python tooling
 .pytest_cache/
 .mypy_cache/
+# Local Archify / agent tooling
+.agents/
+.archify/
+.vscode/
+
+# Local project archive
+blp-face-project.zip
